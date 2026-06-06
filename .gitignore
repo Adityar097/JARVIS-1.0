@@ -1,0 +1,10 @@
+api.env
+memory.json
+
+__pycache__/
+
+build/
+dist/
+
+*.zip
+*.mp3
