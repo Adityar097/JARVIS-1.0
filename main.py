@@ -451,73 +451,71 @@ def process_command(command):
     # WEATHER
     elif "weather" in command:
 
-          city = ""
+        city = ""
 
-    try:
-        # extract city from command
-        if "in" in command:
-            city = command.split("in")[-1].strip()
+        try:
+            # extract city from command
+            if "in" in command:
+                city = command.split("in")[-1].strip()
 
-        elif "of" in command:
-            city = command.split("of")[-1].strip()
+            elif "of" in command:
+                city = command.split("of")[-1].strip()
 
-        # agar city nahi mila
-        if city == "":
-            speak("Please tell me the city name sir")
-            city = take_command().lower()
+            # agar city nahi mila
+            if city == "":
+                speak("Please tell me the city name sir")
+                city = take_command().lower()
 
-        # final safety check
-        if city:
-            city = city.strip()
+            # final safety check
+            if city:
+                city = city.strip()
+                get_weather(city)
+            else:
+                speak("City not recognized sir")
 
-            get_weather(city)
-
-        else:
-            speak("City not recognized sir")
-
-    except Exception as e:
-        print("WEATHER COMMAND ERROR:", e)
-        speak("Something went wrong while getting weather")
+        except Exception as e:
+            print("WEATHER COMMAND ERROR:", e)
+            speak("Something went wrong while getting weather")
 
     # YOUTUBE
     elif "youtube" in command:
 
-    speak("Opening YouTube")
+        speak("Opening YouTube")
 
-    webbrowser.open("https://youtube.com")
+        webbrowser.open("https://youtube.com")
 
     # GOOGLE
     elif "google" in command:
 
-    speak("Opening Google")
+        speak("Opening Google")
 
-    webbrowser.open("https://google.com")
+        webbrowser.open("https://google.com")
     
     # WIKIPEDIA
     elif "wikipedia" in command:
 
-    try:
+        try:
 
-        topic = command.replace("wikipedia", "").strip()
+            topic = command.replace("wikipedia", "").strip()
 
-        speak(f"Searching Wikipedia for {topic}")
+            speak(f"Searching Wikipedia for {topic}")
 
-        result = wikipedia.summary(topic, sentences=2)
+            result = wikipedia.summary(topic, sentences=2)
 
-        show_text("Wikipedia : " + result)
+            show_text("Wikipedia : " + result)
 
-        speak(result)
+            speak(result)
 
-      except Exception as e:
+        except Exception as e:
 
-        print("WIKIPEDIA ERROR :", e)
+            print("WIKIPEDIA ERROR :", e)
 
-        speak("Sorry sir I could not find anything on Wikipedia")
+            speak("Sorry sir I could not find anything on Wikipedia")
 
     # SEARCH
     elif "search" in command:
 
-        query = command.replace("search", "")
+        query = command.replace("search", "").strip()
 
         speak(f"Searching {query}")
 
@@ -533,7 +531,7 @@ def process_command(command):
     # MEMORY
     elif "my name is" in command:
 
-        name = command.replace("my name is", "")
+        name = command.replace("my name is", "").strip()
 
         remember("name", name)
 
